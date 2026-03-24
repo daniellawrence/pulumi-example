@@ -1,0 +1,3 @@
+name: s3-bucket-project
+runtime: nodejs
+description: S3 bucket setup using Pulumi with LocalStack

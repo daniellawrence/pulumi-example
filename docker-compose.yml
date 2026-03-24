@@ -1,0 +1,19 @@
+services:
+  localstack:
+    image: localstack/localstack:latest
+    container_name: local-stack
+    environment:
+      - LOCALSTACK_AUTH_STRATEGY=non_strict
+      - SERVICES=s3,sts,sqs,dynamodb,kms,iam
+      - DEBUG=1
+      - LOCALSTACK_ACKNOWLEDGE_ACCOUNT_REQUIREMENT=1
+      - AWS_ACCESS_KEY_ID=dev
+      - AWS_SECRET_ACCESS_KEY=dev
+    ports:
+      - "4566-4597:4566-4597"
+      - "8080:8080"
+    volumes:
+      - localstack-data:/var/lib/localstack
+
+volumes:
+  localstack-data:
